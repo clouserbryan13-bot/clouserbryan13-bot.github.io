@@ -1,6 +1,6 @@
 
 [METADATA]
-modified = 2026-10-24T00:00:00.000Z
+modified = 2026-12-04T00:00:00.000Z
 
 [[ACCOUNTS]]
 address = "rwXipFFZXSbDzwbQDicTfQBRpYxALqZkw3"
@@ -9,6 +9,10 @@ desc = "McCoyCoin issuer account"
 [[ACCOUNTS]]
 address = "rnLirUHNFJzpBJufYPjLZSnKBo6rgr5Pn7"
 desc = "Real McCoy Body Worx main account"
+
+[[ACCOUNTS]]
+address = "rHnDML8gURw1T9V1grtf4f966LAsyrmNq4"
+desc = "SLHI issuer account (Sleepy Hollow Investments)"
 
 [[PRINCIPALS]]
 name = "Bryan Clouser"
@@ -31,11 +35,24 @@ icon = "https://clouserbryan13-bot.github.io/Real-McCoy_logo.png"
 issuer = "rwXipFFZXSbDzwbQDicTfQBRpYxALqZkw3"
 network = "main"
 
+[[CURRENCIES]]
+code = "534C484900000000000000000000000000000000"
+name = "SLHI"
+icon = "https://clouserbryan13-bot.github.io/IMG_0104.jpeg"
+issuer = "rHnDML8gURw1T9V1grtf4f966LAsyrmNq4"
+network = "main"
+
 [[ISSUERS]]
 address = "rwXipFFZXSbDzwbQDicTfQBRpYxALqZkw3"
 name = "Real McCoy Body Worx"
 desc = "Real McCoy Body Worx, an auto body shop in Imperial, MO"
 icon = "https://clouserbryan13-bot.github.io/Real-McCoy_logo.png"
+
+[[ISSUERS]]
+address = "rHnDML8gURw1T9V1grtf4f966LAsyrmNq4"
+name = "Sleepy Hollow Investments"
+desc = "Sleepy Hollow Investments, founded by Bryan Clouser"
+icon = "https://clouserbryan13-bot.github.io/IMG_0104.jpeg"
 
 [[TOKENS]]
 issuer = "rwXipFFZXSbDzwbQDicTfQBRpYxALqZkw3"
@@ -52,3 +69,10 @@ title = "Official Website"
 [[TOKENS.URLS]]
 url = "https://x.com/RealMcCoybodywo"
 type = "social"
+
+[[TOKENS]]
+issuer = "rHnDML8gURw1T9V1grtf4f966LAsyrmNq4"
+currency = "534C484900000000000000000000000000000000"
+name = "SLHI"
+desc = "SLHI, the token of Sleepy Hollow Investments. Fixed supply of 1,000,000,000."
+icon = "https://clouserbryan13-bot.github.io/IMG_0104.jpeg"
