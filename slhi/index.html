@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SLHI — Sleepy Hollow Investments</title>
+  <meta name="description" content="SLHI is the fixed-supply token of Sleepy Hollow Investments on the XRP Ledger. Issuer black-holed. 1,000,000,000 total supply.">
+  <meta name="theme-color" content="#05060c">
+  <link rel="icon" href="https://clouserbryan13-bot.github.io/IMG_0104.jpeg">
+  <link rel="apple-touch-icon" href="https://clouserbryan13-bot.github.io/IMG_0104.jpeg">
+  <meta property="og:title" content="SLHI — Sleepy Hollow Investments">
+  <meta property="og:description" content="A fixed-supply token on the XRP Ledger. Issued by Sleepy Hollow Investments.">
+  <meta property="og:image" content="https://clouserbryan13-bot.github.io/IMG_0104.jpeg">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #05060c;
+      --bg-2: #0a0d18;
+      --card: rgba(12, 16, 28, 0.72);
+      --card-border: rgba(201, 164, 106, 0.22);
+      --gold: #c9a46a;
+      --gold-2: #e8c98a;
+      --gold-bright: #fee7bb;
+      --gold-dim: #8a6a3b;
+      --ember: #c44b1e;
+      --ember-2: #e25822;
+      --moon: #f3e2b8;
+      --text: #ede6da;
+      --muted: #b7aa98;
+      --faint: #8d8274;
+      --line: rgba(201, 164, 106, 0.28);
+      --ink: #14110c;
+      --ok: #c9e4b4;
+      --radius: 18px;
+      --max: 1080px;
+      --font-display: "Cinzel", "Times New Roman", serif;
+      --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 4.6rem; overflow-x: hidden; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; }
+    a { color: var(--gold-2); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--gold-bright); }
+    :focus-visible { outline: 2px solid var(--gold-2); outline-offset: 3px; }
+
+    #sky {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .moon {
+      position: absolute;
+      top: -4vh;
+      right: -6vw;
+      width: min(38vw, 340px);
+      height: min(38vw, 340px);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 40% 40%, rgba(255, 248, 230, 0.28) 0%, rgba(243, 226, 184, 0.12) 32%, rgba(201, 164, 106, 0.04) 58%, transparent 72%);
+      filter: blur(8px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .fog {
+      position: fixed;
+      left: -20%;
+      width: 140%;
+      height: 42vh;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.28;
+      filter: blur(28px);
+    }
+    .fog-1 {
+      bottom: -8vh;
+      background: radial-gradient(ellipse at 50% 80%, rgba(180, 190, 210, 0.35), transparent 70%);
+      animation: drift 48s ease-in-out infinite alternate;
+    }
+    .fog-2 {
+      bottom: 2vh;
+      height: 28vh;
+      opacity: 0.18;
+      background: radial-gradient(ellipse at 20% 70%, rgba(210, 200, 180, 0.3), transparent 65%),
+                  radial-gradient(ellipse at 80% 80%, rgba(160, 170, 200, 0.25), transparent 60%);
+      animation: drift 64s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes drift {
+      from { transform: translateX(-4%); }
+      to { transform: translateX(4%); }
+    }
+    .trees { display: none; }
+
+    .wrap {
+      position: relative;
+      z-index: 2;
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header.site {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(16px);
+      background: rgba(5, 6, 12, 0.94);
+      border-bottom: 1px solid rgba(201, 164, 106, 0.12);
+      padding: 10px 0;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-family: var(--font-display);
+      letter-spacing: 0.14em;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      object-fit: cover;
+      background: #000;
+    }
+    nav.links {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 12px;
+      justify-content: flex-end;
+    }
+    nav.links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    nav.links a:hover { color: var(--gold-bright); }
+
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 28px 0 72px;
+    }
+    .hero > *:not(.moon) { position: relative; z-index: 1; }
+    .logo-ring {
+      position: relative;
+      z-index: 1;
+      width: min(280px, 72vw);
+      height: min(280px, 72vw);
+      margin: 8px auto 28px;
+      border-radius: 50%;
+      padding: 4px;
+      background: conic-gradient(from 200deg, var(--gold-dim), var(--gold-bright), var(--gold), var(--ember), var(--gold-dim));
+      box-shadow: 0 0 40px rgba(201, 164, 106, 0.18);
+    }
+    .logo-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: block;
+      background: #000;
+    }
+    .eyebrow {
+      font-family: var(--font-display);
+      letter-spacing: 0.28em;
+      font-size: 0.72rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin: 0 0 10px;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.7rem, 6.4vw, 3.15rem);
+      letter-spacing: 0.06em;
+      line-height: 1.15;
+      margin: 0 0 14px;
+      color: var(--gold-bright);
+    }
+    .ticker {
+      display: inline-block;
+      border: 1px solid var(--line);
+      color: var(--gold-2);
+      font-family: var(--font-display);
+      letter-spacing: 0.22em;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .tagline {
+      max-width: 36rem;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+      background: transparent;
+      color: var(--gold-bright);
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+    .btn:hover { background: rgba(201, 164, 106, 0.12); color: #fff; }
+    .btn-primary {
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+      color: var(--ink);
+      border-color: transparent;
+    }
+    .btn-primary:hover { background: #fff1cc; color: var(--ink); }
+    .btn-copy {
+      min-height: 34px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    section {
+      padding: 16px 0 64px;
+    }
+    .section-kicker {
+      font-family: var(--font-display);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      color: var(--gold);
+      margin: 0 0 8px;
+    }
+    h2 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.45rem, 4vw, 2rem);
+      letter-spacing: 0.04em;
+      margin: 0 0 10px;
+      color: var(--gold-bright);
+    }
+    .lede { color: var(--muted); margin: 0 0 28px; max-width: 40rem; }
+
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 auto 28px;
+      max-width: 320px;
+      color: var(--gold-dim);
+    }
+    .ornament:before, .ornament:after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, var(--gold-dim));
+    }
+    .ornament:after { background: linear-gradient(90deg, var(--gold-dim), transparent); }
+
+    .card {
+      background: rgba(10, 13, 22, 0.88);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 20px 20px 18px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(10px);
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .fact {
+      padding: 16px 16px 14px;
+    }
+    .fact dt, .addr-label {
+      margin: 0 0 8px;
+      color: var(--faint);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .fact dd { margin: 0; }
+    .fact-head, .addr-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .fact-head dt, .addr-line .addr-label { margin: 0; }
+    .mono-block { display: block; }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      word-break: break-all;
+      color: var(--text);
+    }
+    .row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .row .mono { flex: 1 1 12rem; min-width: 0; }
+    .note { margin: 8px 0 0; color: var(--muted); font-size: 0.9rem; }
+    .pill {
+      display: inline-block;
+      border: 1px solid rgba(201, 228, 180, 0.35);
+      color: var(--ok);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .tokenomics {
+      display: grid;
+      gap: 22px;
+    }
+    .donut-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+    .donut-wrap {
+      position: relative;
+      width: min(240px, 70vw);
+      height: min(240px, 70vw);
+      flex-shrink: 0;
+    }
+    .donut {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: conic-gradient(from -90deg, var(--gold) 0 60%, var(--ember) 60% 100%);
+      mask: radial-gradient(circle, transparent 56%, #000 57%);
+      -webkit-mask: radial-gradient(circle, transparent 56%, #000 57%);
+    }
+    .donut-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+    .donut-label strong {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      letter-spacing: 0.06em;
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+    .donut-label span { color: var(--muted); font-size: 0.8rem; }
+    .legend { width: 100%; display: grid; gap: 12px; }
+    .legend-item {
+      display: grid;
+      grid-template-columns: 14px 1fr;
+      gap: 10px 12px;
+      align-items: start;
+    }
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      margin-top: 4px;
+    }
+    .swatch-amm { background: var(--gold); }
+    .swatch-escrow { background: var(--ember); }
+    .legend h3 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .legend p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+    .countdown {
+      text-align: center;
+      margin: 8px 0 22px;
+    }
+    .countdown .label {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+    .ticks {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tick {
+      min-width: 70px;
+      background: rgba(8, 10, 18, 0.92);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 10px 8px 8px;
+    }
+    .tick b {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      color: var(--gold-bright);
+      letter-spacing: 0.04em;
+    }
+    .tick span {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+
+    .timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0;
+    }
+    .timeline li {
+      display: grid;
+      grid-template-columns: 16px 1fr;
+      gap: 14px;
+      padding: 0 0 18px;
+      position: relative;
+    }
+    .timeline li:last-child { padding-bottom: 0; }
+    .dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--ember);
+      background: var(--bg);
+      margin-top: 4px;
+      position: relative;
+      z-index: 1;
+    }
+    .timeline li:not(:last-child) .dot:after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 16px;
+      width: 1px;
+      height: calc(100% + 18px);
+      background: rgba(196, 75, 30, 0.45);
+      transform: translateX(-50%);
+    }
+    .timeline li.next .dot {
+      background: var(--gold);
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 12px rgba(254, 231, 187, 0.5);
+    }
+    .timeline li.unlocked .dot {
+      background: var(--ok);
+      border-color: var(--ok);
+    }
+    .when { color: var(--gold-2); font-weight: 600; }
+    .amount { color: var(--text); }
+    .status { color: var(--faint); font-size: 0.85rem; }
+
+    .prose { color: var(--muted); max-width: 40rem; }
+    .prose p { margin: 0 0 14px; }
+    .prose p:last-child { margin-bottom: 0; }
+
+    .phases { display: grid; gap: 12px; }
+    .phase { position: relative; }
+    .phase h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      font-family: var(--font-display);
+      letter-spacing: 0.04em;
+      color: var(--gold-bright);
+    }
+    .phase p { margin: 0; color: var(--muted); }
+    .badge {
+      display: inline-block;
+      margin-bottom: 8px;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .badge.done { color: var(--ok); }
+    .badge.plan { color: var(--ember-2); }
+
+    footer.site {
+      border-top: 1px solid var(--line);
+      padding: 36px 0 56px;
+      color: var(--faint);
+      font-size: 0.88rem;
+    }
+    footer.site p { margin: 0 0 12px; max-width: 46rem; }
+    .foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin: 16px 0 0;
+    }
+    .foot-links a { color: var(--muted); text-decoration: none; }
+    .foot-links a:hover { color: var(--gold-bright); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(16px);
+      background: #1a1610;
+      color: var(--gold-bright);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 20;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (min-width: 760px) {
+      .wrap { width: min(var(--max), calc(100% - 64px)); }
+      .hero { padding: 40px 0 88px; }
+      nav.links { gap: 16px; }
+      nav.links a { font-size: 0.86rem; }
+      .logo-ring { width: 320px; height: 320px; }
+      .facts { grid-template-columns: 1fr 1fr; }
+      .facts .span-2 { grid-column: 1 / -1; }
+      .donut-block { flex-direction: row; align-items: center; }
+      .legend { flex: 1; }
+      .timeline {
+        grid-template-columns: 1fr 1fr;
+        gap: 0 28px;
+      }
+      .phases { grid-template-columns: 1fr 1fr 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .fog-1, .fog-2 { animation: none; }
+      .btn, .toast { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="fog fog-1" aria-hidden="true"></div>
+  <div class="fog fog-2" aria-hidden="true"></div>
+
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <img src="https://clouserbryan13-bot.github.io/IMG_0104.jpeg" alt="">
+        SLHI
+      </a>
+      <nav class="links" aria-label="Page">
+        <a href="#facts">Token</a>
+        <a href="#supply">Supply</a>
+        <a href="#about">About</a>
+        <a href="#next">Next</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="moon" aria-hidden="true"></div>
+      <div class="logo-ring">
+        <img src="https://clouserbryan13-bot.github.io/IMG_0104.jpeg" width="1024" height="1024" alt="Sleepy Hollow Investments seal: a rider on a black horse holding a jack-o'-lantern beneath a full moon, ringed with the words Sleepy Hollow Investments and SLHI.">
+      </div>
+      <p class="eyebrow">On the XRP Ledger</p>
+      <h1>Sleepy Hollow Investments</h1>
+      <div class="ticker">SLHI</div>
+      <p class="tagline">A fixed-supply token issued by Sleepy Hollow Investments, a new company founded by Bryan Clouser.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://xmagnetic.org/tokens/SLHI+rHnDML8gURw1T9V1grtf4f966LAsyrmNq4" rel="noopener">Trade on XRPL</a>
+        <a class="btn" href="https://xrpscan.com/account/rHnDML8gURw1T9V1grtf4f966LAsyrmNq4" rel="noopener">View on Explorer</a>
+        <a class="btn" href="https://xaman.app/detect/7b225472616e73616374696f6e54797065223a225472757374536574222c22466c616773223a3133313037322c224c696d6974416d6f756e74223a7b2263757272656e6379223a2235333443343834393030303030303030303030303030303030303030303030303030303030303030222c22697373756572223a2272486e444d4c386755527731543956316772746634663936364c417379726d4e7134222c2276616c7565223a2231303030303030303030227d7d">Add trust line</a>
+      </div>
+    </section>
+
+    <section id="facts">
+      <div class="wrap">
+        <p class="section-kicker">The token</p>
+        <h2>Token facts</h2>
+        <p class="lede">These details are on the ledger and do not change with the market. The issuer can no longer sign transactions, so no more SLHI can be minted.</p>
+        <div class="facts">
+          <div class="card fact span-2">
+            <div class="fact-head">
+              <dt>Issuer account</dt>
+              <button class="btn btn-copy" type="button" data-copy="rHnDML8gURw1T9V1grtf4f966LAsyrmNq4">Copy</button>
+            </div>
+            <dd class="mono mono-block" id="issuer">rHnDML8gURw1T9V1grtf4f966LAsyrmNq4</dd>
+            <p class="note"><span class="pill">Black-holed</span> RegularKey set to <span class="mono">rrrrrrrrrrrrrrrrrrrrBZbvji</span>, master key disabled, on 4 December 2026 (UTC). Supply is permanently fixed.</p>
+          </div>
+          <div class="card fact">
+            <div class="fact-head">
+              <dt>Currency code</dt>
+              <button class="btn btn-copy" type="button" data-copy="534C484900000000000000000000000000000000">Copy</button>
+            </div>
+            <dd>SLHI</dd>
+            <p class="note">Hex</p>
+            <span class="mono mono-block" id="hex">534C484900000000000000000000000000000000</span>
+          </div>
+          <div class="card fact">
+            <dt>Total supply</dt>
+            <dd style="font-family:var(--font-display);font-size:1.45rem;color:var(--gold-bright);letter-spacing:.04em;">1,000,000,000 SLHI</dd>
+            <p class="note">Minted once, on 4 December 2026 (UTC). No further issuance is possible.</p>
+          </div>
+          <div class="card fact">
+            <dt>Domain</dt>
+            <dd><a href="https://clouserbryan13-bot.github.io">clouserbryan13-bot.github.io</a></dd>
+            <p class="note">Set on the issuer account.</p>
+          </div>
+          <div class="card fact">
+            <dt>xrp-ledger.toml</dt>
+            <dd><a href="https://clouserbryan13-bot.github.io/.well-known/xrp-ledger.toml">/.well-known/xrp-ledger.toml</a></dd>
+            <p class="note">Links the issuer and currency to this domain.</p>
+          </div>
+          <div class="card fact span-2">
+            <dt>Add a trust line</dt>
+            <dd>
+              <p class="note" style="margin-top:0;">To hold SLHI, your XRPL account needs a trust line to the issuer. The button above opens a TrustSet in Xaman for you to review and sign yourself. If the link does not open the app, copy the issuer and currency hex and add the token manually in your wallet. Never share a seed or secret key.</p>
+            </dd>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="supply">
+      <div class="wrap">
+        <p class="section-kicker">Allocation</p>
+        <h2>Supply and tokenomics</h2>
+        <p class="lede">Of the 1 billion SLHI, 600 million were placed in an XRP/SLHI AMM at launch, and 400 million were locked in time escrow.</p>
+
+        <div class="card tokenomics">
+          <div class="donut-block">
+            <div class="donut-wrap" aria-hidden="true">
+              <div class="donut"></div>
+              <div class="donut-label">
+                <strong>1B</strong>
+                <span>total supply</span>
+              </div>
+            </div>
+            <div class="legend">
+              <div class="legend-item">
+                <span class="swatch swatch-amm"></span>
+                <div>
+                  <h3>600,000,000 SLHI — 60%</h3>
+                  <p>Launched into the XRP/SLHI automated market maker on 4 December 2026 (UTC), paired with 120 XRP. Pool balances change as people trade.</p>
+                  <div class="addr-line" style="margin-top:12px;">
+                    <span class="addr-label">Pool account</span>
+                    <button class="btn btn-copy" type="button" data-copy="r3nJ5yzgPYvydsDD7sJjW9nxPcmcfUpdNt">Copy</button>
+                  </div>
+                  <span class="mono mono-block">r3nJ5yzgPYvydsDD7sJjW9nxPcmcfUpdNt</span>
+                </div>
+              </div>
+              <div class="legend-item">
+                <span class="swatch swatch-escrow"></span>
+                <div>
+                  <h3>400,000,000 SLHI — 40%</h3>
+                  <p>Locked in eight time escrows of 50 million SLHI each, held for the founder account. Each escrow can be finished at 12:00 UTC on the dates below.</p>
+                  <div class="addr-line" style="margin-top:12px;">
+                    <span class="addr-label">Founder account</span>
+                    <button class="btn btn-copy" type="button" data-copy="rnLirUHNFJzpBJufYPjLZSnKBo6rgr5Pn7">Copy</button>
+                  </div>
+                  <span class="mono mono-block">rnLirUHNFJzpBJufYPjLZSnKBo6rgr5Pn7</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ornament" aria-hidden="true">✦</div>
+
+        <p class="section-kicker">Escrow</p>
+        <h2>Unlock schedule</h2>
+        <div class="countdown" id="countdown">
+          <div class="label">Time until the next unlock — 3 March 2027, 12:00 UTC</div>
+          <div class="ticks" aria-live="polite">
+            <div class="tick"><b id="d">—</b><span>Days</span></div>
+            <div class="tick"><b id="h">—</b><span>Hours</span></div>
+            <div class="tick"><b id="m">—</b><span>Minutes</span></div>
+            <div class="tick"><b id="s">—</b><span>Seconds</span></div>
+          </div>
+        </div>
+        <ol class="timeline" id="timeline">
+          <li data-unlock="2027-03-03T12:00:00Z"><div class="dot"></div><div><div class="when">3 March 2027, 12:00 UTC</div><div class="amount">50,000,000 SLHI</div><div class="status">Locked</div></div></li>
+          <li data-unlock="2027-06-03T12:00:00Z"><div class="dot"></div><div><div class="when">3 June 2027, 12:00 UTC</div><div class="amount">50,000,000 SLHI</div><div class="status">Locked</div></div></li>
+          <li data-unlock="2027-09-03T12:00:00Z"><div class="dot"></div><div><div class="when">3 September 2027, 12:00 UTC</div><div class="amount">50,000,000 SLHI</div><div class="status">Locked</div></div></li>
+          <li data-unlock="2027-12-03T12:00:00Z"><div class="dot"></div><div><div class="when">3 December 2027, 12:00 UTC</div><div class="amount">50,000,000 SLHI</div><div class="status">Locked</div></div></li>
+          <li data-unlock="2028-03-03T12:00:00Z"><div class="dot"></div><div><div class="when">3 March 2028, 12:00 UTC</div><div class="amount">50,000,000 SLHI</div><div class="status">Locked</div></div></li>
+          <li data-unlock="2028-06-03T12:00:00Z"><div class="dot"></div><div><div class="when">3 June 2028, 12:00 UTC</div><div class="amount">50,000,000 SLHI</div><div class="status">Locked</div></div></li>
+          <li data-unlock="2028-09-03T12:00:00Z"><div class="dot"></div><div><div class="when">3 September 2028, 12:00 UTC</div><div class="amount">50,000,000 SLHI</div><div class="status">Locked</div></div></li>
+          <li data-unlock="2028-12-03T12:00:00Z"><div class="dot"></div><div><div class="when">3 December 2028, 12:00 UTC</div><div class="amount">50,000,000 SLHI</div><div class="status">Locked</div></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <p class="section-kicker">The company</p>
+        <h2>About Sleepy Hollow Investments</h2>
+        <div class="prose">
+          <p>Sleepy Hollow Investments is a new company founded by Bryan Clouser. Bryan is also President and Founder of Real McCoy Body Worx, an auto body shop in Imperial, Missouri.</p>
+          <p>SLHI is the company's token on the XRP Ledger. It was issued in December 2026 with a fixed supply of one billion. The issuer account has been black-holed, which means the supply cannot be increased. This page is a temporary public home for the token's basic information while a longer-term site is considered.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="next">
+      <div class="wrap">
+        <p class="section-kicker">Looking ahead</p>
+        <h2>What's next</h2>
+        <p class="lede">The outline below is a starting point and will be updated as plans take shape. Nothing here is a promise of price, profit, or a specific product.</p>
+        <div class="phases">
+          <article class="card phase">
+            <span class="badge done">Done</span>
+            <h3>Foundation</h3>
+            <p>SLHI issued, supply fixed by black-holing the issuer, the XRP/SLHI pool opened, and 400 million SLHI locked on a two-year escrow schedule.</p>
+          </article>
+          <article class="card phase">
+            <span class="badge">Current</span>
+            <h3>Community and transparency</h3>
+            <p>Keep the public record clear: this page, the xrp-ledger.toml file, and the on-ledger facts anyone can check for themselves.</p>
+          </article>
+          <article class="card phase">
+            <span class="badge plan">In planning</span>
+            <h3>Utility and partnerships</h3>
+            <!-- PLACEHOLDER: Bryan has not yet described his specific vision. Edit this paragraph when ready. -->
+            <p>Ideas for how SLHI might be used, and any partnerships, are still being thought through. Details will be shared here when they are ready.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <p>SLHI is a digital token on the XRP Ledger. It has no guarantee of value, and nothing on this page is investment advice. Always verify issuer addresses on the ledger before adding a trust line. Never enter a seed, secret, or private key on a website.</p>
+      <div class="foot-links">
+        <a href="https://x.com/RealMcCoybodywo" rel="noopener">Founder on X</a>
+        <a href="https://xrpscan.com/account/rHnDML8gURw1T9V1grtf4f966LAsyrmNq4" rel="noopener">Issuer on XRPSCAN</a>
+        <a href="https://clouserbryan13-bot.github.io/.well-known/xrp-ledger.toml">xrp-ledger.toml</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var toastEl = document.getElementById("toast");
+      var toastTimer;
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 1800);
+      }
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { toast("Copied"); }).catch(fallback);
+        } else { fallback(); }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); toast("Copied"); } catch (e) { toast("Copy failed"); }
+          document.body.removeChild(ta);
+        }
+      }
+      document.querySelectorAll("[data-copy]").forEach(function (btn) {
+        btn.addEventListener("click", function () { copyText(btn.getAttribute("data-copy")); });
+      });
+
+      var unlocks = Array.prototype.slice.call(document.querySelectorAll("#timeline li"));
+      var dEl = document.getElementById("d");
+      var hEl = document.getElementById("h");
+      var mEl = document.getElementById("m");
+      var sEl = document.getElementById("s");
+      var label = document.querySelector("#countdown .label");
+      function pad(n) { return n < 10 ? "0" + n : String(n); }
+      function tick() {
+        var now = Date.now();
+        var next = null;
+        unlocks.forEach(function (li) {
+          var t = Date.parse(li.getAttribute("data-unlock"));
+          var status = li.querySelector(".status");
+          li.classList.remove("next", "unlocked");
+          if (now >= t) {
+            li.classList.add("unlocked");
+            status.textContent = "Unlock window open";
+          } else if (!next) {
+            next = { li: li, t: t };
+          } else {
+            status.textContent = "Locked";
+          }
+        });
+        if (next) {
+          next.li.classList.add("next");
+          next.li.querySelector(".status").textContent = "Next unlock";
+          var when = next.li.querySelector(".when").textContent;
+          label.textContent = "Time until the next unlock — " + when;
+          var diff = Math.max(0, next.t - now);
+          var sec = Math.floor(diff / 1000);
+          dEl.textContent = String(Math.floor(sec / 86400));
+          hEl.textContent = pad(Math.floor(sec % 86400 / 3600));
+          mEl.textContent = pad(Math.floor(sec % 3600 / 60));
+          sEl.textContent = pad(sec % 60);
+        } else {
+          label.textContent = "All listed unlock dates have been reached.";
+          dEl.textContent = hEl.textContent = mEl.textContent = sEl.textContent = "0";
+        }
+      }
+      tick();
+      setInterval(tick, 1000);
+
+      var canvas = document.getElementById("sky");
+      var ctx = canvas.getContext("2d");
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var stars = [];
+      var flies = [];
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        seed();
+      }
+      function seed() {
+        var w = canvas.width, h = canvas.height, i;
+        stars = [];
+        flies = [];
+        var n = Math.min(160, Math.floor((w * h) / 14000));
+        for (i = 0; i < n; i++) {
+          stars.push({
+            x: Math.random() * w,
+            y: Math.random() * h * 0.85,
+            r: Math.random() * 1.2 + 0.3,
+            a: Math.random(),
+            s: 0.003 + Math.random() * 0.01
+          });
+        }
+        if (!reduce) {
+          for (i = 0; i < 14; i++) {
+            flies.push({
+              x: Math.random() * w,
+              y: h * (0.35 + Math.random() * 0.5),
+              r: 1.2 + Math.random() * 1.4,
+              vx: (Math.random() - 0.5) * 0.25,
+              vy: (Math.random() - 0.5) * 0.12,
+              a: Math.random(),
+              s: 0.01 + Math.random() * 0.02
+            });
+          }
+        }
+      }
+      function draw() {
+        var w = canvas.width, h = canvas.height, i, p;
+        ctx.clearRect(0, 0, w, h);
+        var g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, "#05060c");
+        g.addColorStop(0.55, "#0a1020");
+        g.addColorStop(1, "#120c0a");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        for (i = 0; i < stars.length; i++) {
+          p = stars[i];
+          if (!reduce) {
+            p.a += p.s;
+            if (p.a > 1 || p.a < 0.15) p.s *= -1;
+          }
+          ctx.beginPath();
+          ctx.fillStyle = "rgba(255, 245, 220," + (0.25 + p.a * 0.7) + ")";
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        for (i = 0; i < flies.length; i++) {
+          p = flies[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.a += p.s;
+          if (p.a > 1 || p.a < 0.05) p.s *= -1;
+          if (p.x < 0) p.x = w;
+          if (p.x > w) p.x = 0;
+          if (p.y < h * 0.3) p.vy = Math.abs(p.vy);
+          if (p.y > h * 0.95) p.vy = -Math.abs(p.vy);
+          ctx.beginPath();
+          ctx.fillStyle = "rgba(254, 199, 110," + (0.15 + p.a * 0.7) + ")";
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.fillStyle = "rgba(226, 88, 34," + (p.a * 0.18) + ")";
+          ctx.arc(p.x, p.y, p.r * 3.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        if (!reduce) requestAnimationFrame(draw);
+      }
+      resize();
+      draw();
+      window.addEventListener("resize", function () {
+        resize();
+        if (reduce) draw();
+      });
+    })();
+  </script>
+</body>
+</html>
