@@ -1,10 +1,14 @@
 
 [METADATA]
-modified = 2026-12-04T00:00:00.000Z
+modified = 2026-12-05T00:00:00.000Z
+
+[[ACCOUNTS]]
+address = "r9oppdM73kxXUMZjAtnryVp3Mz6r82y7dF"
+desc = "McCoyCoin issuer account (current, black-holed)"
 
 [[ACCOUNTS]]
 address = "rwXipFFZXSbDzwbQDicTfQBRpYxALqZkw3"
-desc = "McCoyCoin issuer account"
+desc = "Old McCoyCoin issuer account (retired December 5, 2026)"
 
 [[ACCOUNTS]]
 address = "rnLirUHNFJzpBJufYPjLZSnKBo6rgr5Pn7"
@@ -32,6 +36,13 @@ x = "RealMcCoybodywo"
 code = "4D63436F79436F696E0000000000000000000000"
 name = "McCoyCoin"
 icon = "https://clouserbryan13-bot.github.io/Real-McCoy_logo.png"
+issuer = "r9oppdM73kxXUMZjAtnryVp3Mz6r82y7dF"
+network = "main"
+
+[[CURRENCIES]]
+code = "4D63436F79436F696E0000000000000000000000"
+name = "McCoyCoin (retired)"
+icon = "https://clouserbryan13-bot.github.io/Real-McCoy_logo.png"
 issuer = "rwXipFFZXSbDzwbQDicTfQBRpYxALqZkw3"
 network = "main"
 
@@ -43,9 +54,15 @@ issuer = "rHnDML8gURw1T9V1grtf4f966LAsyrmNq4"
 network = "main"
 
 [[ISSUERS]]
-address = "rwXipFFZXSbDzwbQDicTfQBRpYxALqZkw3"
+address = "r9oppdM73kxXUMZjAtnryVp3Mz6r82y7dF"
 name = "Real McCoy Body Worx"
-desc = "Real McCoy Body Worx, an auto body shop in Imperial, MO"
+desc = "Real McCoy Body Worx, an auto body shop in Imperial, MO. Current McCoyCoin issuer."
+icon = "https://clouserbryan13-bot.github.io/Real-McCoy_logo.png"
+
+[[ISSUERS]]
+address = "rwXipFFZXSbDzwbQDicTfQBRpYxALqZkw3"
+name = "Real McCoy Body Worx (retired issuer)"
+desc = "Old McCoyCoin issuer, retired December 5, 2026."
 icon = "https://clouserbryan13-bot.github.io/Real-McCoy_logo.png"
 
 [[ISSUERS]]
@@ -55,10 +72,10 @@ desc = "Sleepy Hollow Investments, founded by Bryan Clouser"
 icon = "https://clouserbryan13-bot.github.io/IMG_0104.jpeg"
 
 [[TOKENS]]
-issuer = "rwXipFFZXSbDzwbQDicTfQBRpYxALqZkw3"
+issuer = "r9oppdM73kxXUMZjAtnryVp3Mz6r82y7dF"
 currency = "4D63436F79436F696E0000000000000000000000"
 name = "McCoyCoin"
-desc = "McCoyCoin from Real McCoy Body Worx, Imperial, MO"
+desc = "McCoyCoin from Real McCoy Body Worx, Imperial, MO. Reissued December 5, 2026 with a fixed supply of 1,000,000,000 (issuer black-holed); 400,000,000 locked in 8 escrows unlocking every 3 months through December 2028."
 icon = "https://clouserbryan13-bot.github.io/Real-McCoy_logo.png"
 
 [[TOKENS.URLS]]
@@ -69,6 +86,13 @@ title = "Official Website"
 [[TOKENS.URLS]]
 url = "https://x.com/RealMcCoybodywo"
 type = "social"
+
+[[TOKENS]]
+issuer = "rwXipFFZXSbDzwbQDicTfQBRpYxALqZkw3"
+currency = "4D63436F79436F696E0000000000000000000000"
+name = "McCoyCoin (retired)"
+desc = "RETIRED December 5, 2026. This old McCoyCoin is no longer supported. The current McCoyCoin is issued by r9oppdM73kxXUMZjAtnryVp3Mz6r82y7dF."
+icon = "https://clouserbryan13-bot.github.io/Real-McCoy_logo.png"
 
 [[TOKENS]]
 issuer = "rHnDML8gURw1T9V1grtf4f966LAsyrmNq4"
