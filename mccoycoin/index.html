@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>McCoyCoin (MCC) — Real McCoy Body Worx</title>
+  <meta name="description" content="McCoyCoin (MCC) is the fixed-supply token of Real McCoy Body Worx, an auto body shop in Imperial, Missouri, on the XRP Ledger. Issuer black-holed. 1,000,000,000 total supply.">
+  <meta name="theme-color" content="#0b0b0d">
+  <link rel="icon" href="https://clouserbryan13-bot.github.io/Real-McCoy_logo.png">
+  <link rel="apple-touch-icon" href="https://clouserbryan13-bot.github.io/Real-McCoy_logo.png">
+  <meta property="og:title" content="McCoyCoin (MCC) — Real McCoy Body Worx">
+  <meta property="og:description" content="A fixed-supply token on the XRP Ledger, issued by Real McCoy Body Worx of Imperial, Missouri.">
+  <meta property="og:image" content="https://clouserbryan13-bot.github.io/Real-McCoy_logo.png">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Bebas+Neue&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --bg-2: #141416;
+      --card: rgba(18, 18, 20, 0.92);
+      --card-border: rgba(210, 214, 222, 0.2);
+      --chrome: #c9ced6;
+      --chrome-2: #f1f3f6;
+      --chrome-dim: #8b9099;
+      --red: #d0122d;
+      --red-2: #ff2d2d;
+      --red-deep: #7a0c1a;
+      --flame: #ff6a00;
+      --flame-2: #ffc43a;
+      --lane: #f0c419;
+      --text: #f3efe8;
+      --muted: #b8b3ab;
+      --faint: #8a8580;
+      --ink: #0c0c0e;
+      --ok: #9ad4a0;
+      --radius: 8px;
+      --max: 1080px;
+      --font-display: "Bebas Neue", "Impact", "Arial Narrow", sans-serif;
+      --font-dash: "Orbitron", "Segoe UI", sans-serif;
+      --font-body: "Barlow", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 4.8rem; overflow-x: hidden; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; }
+    a { color: #ffb4b4; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: #ffe0e0; }
+    :focus-visible { outline: 2px solid var(--flame-2); outline-offset: 3px; }
+
+    #garage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 2;
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header.site {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(16px);
+      background: rgba(11, 11, 13, 0.94);
+      border-bottom: 3px solid var(--red);
+      box-shadow: 0 3px 0 #fff, 0 6px 0 var(--red-deep);
+      padding: 10px 0 13px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-right: auto;
+      color: var(--text);
+      text-decoration: none;
+      font-family: var(--font-display);
+      letter-spacing: 0.16em;
+      font-size: 1.15rem;
+      font-weight: 400;
+    }
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--chrome-dim);
+      object-fit: contain;
+      background: #000;
+    }
+    nav.links {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 12px;
+      justify-content: flex-end;
+      align-items: center;
+    }
+    nav.links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    nav.links a:hover { color: var(--chrome-2); }
+    a.shop-link {
+      color: #fff;
+      background: var(--red);
+      border: 1px solid var(--red-2);
+      padding: 6px 10px 5px;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    a.shop-link:hover { background: var(--red-2); color: #fff; }
+    a.about-link {
+      color: var(--chrome-2);
+      border: 1px solid var(--chrome-dim);
+      padding: 6px 10px 5px;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    a.about-link:hover { color: #fff; border-color: #fff; }
+
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 28px 0 28px;
+    }
+    .hero > * { position: relative; z-index: 1; }
+
+    .shop-sign {
+      position: relative;
+      z-index: 1;
+      width: min(280px, 72vw);
+      height: min(280px, 72vw);
+      margin: 8px auto 24px;
+      border-radius: 50%;
+      padding: 8px;
+      background:
+        radial-gradient(circle at 32% 28%, #fff 0 2%, #dfe3ea 18%, #8b9099 42%, #f7f8fa 58%, #6e7380 78%, #e6e8ee 100%);
+      box-shadow:
+        0 0 0 3px #2a2a2e,
+        0 12px 40px rgba(0, 0, 0, 0.45),
+        0 0 40px rgba(208, 18, 45, 0.18);
+    }
+    .shop-sign img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: block;
+      background: #000;
+      object-fit: contain;
+      border: 2px solid #1a1a1c;
+    }
+    .shop-sign .bolt {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff, #b8bdc6 40%, #5c616a 80%);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(0,0,0,0.25);
+      z-index: 2;
+    }
+    .shop-sign .bolt:nth-child(1) { top: 14%; left: 14%; }
+    .shop-sign .bolt:nth-child(2) { top: 14%; right: 14%; }
+    .shop-sign .bolt:nth-child(3) { bottom: 14%; left: 14%; }
+    .shop-sign .bolt:nth-child(4) { bottom: 14%; right: 14%; }
+
+    .eyebrow {
+      font-family: var(--font-dash);
+      letter-spacing: 0.32em;
+      font-size: 0.68rem;
+      color: var(--chrome);
+      text-transform: uppercase;
+      margin: 0 0 8px;
+      font-weight: 500;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(2.4rem, 10vw, 5.2rem);
+      letter-spacing: 0.06em;
+      line-height: 0.9;
+      margin: 0 0 14px;
+      color: #fff;
+      text-shadow: 0 2px 0 var(--red-deep), 0 0 24px rgba(208, 18, 45, 0.35);
+    }
+    .ticker {
+      display: inline-block;
+      border: 1px solid var(--chrome-dim);
+      color: var(--flame-2);
+      font-family: var(--font-dash);
+      letter-spacing: 0.28em;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 7px 16px 6px;
+      border-radius: 2px;
+      margin-bottom: 16px;
+      background: linear-gradient(180deg, #1a1a1e, #0e0e10);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05), 0 0 16px rgba(255, 196, 58, 0.12);
+    }
+    .tagline {
+      max-width: 38rem;
+      margin: 0 auto 24px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+    .cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 4px;
+      border: 1px solid var(--chrome);
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+      background: transparent;
+      color: var(--chrome-2);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .btn:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+    .btn-primary {
+      background: linear-gradient(180deg, var(--red-2), var(--red) 55%, var(--red-deep));
+      color: #fff;
+      border-color: #ff6b6b;
+      box-shadow: 0 2px 0 #4a0710, 0 6px 18px rgba(208, 18, 45, 0.28);
+    }
+    .btn-primary:hover { background: linear-gradient(180deg, #ff4a4a, #e10600); color: #fff; }
+    .btn-shop {
+      background: #fff;
+      color: var(--ink);
+      border-color: #fff;
+    }
+    .btn-shop:hover { background: var(--flame-2); color: var(--ink); border-color: var(--flame-2); }
+    .btn-copy {
+      min-height: 34px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .hero-car {
+      position: relative;
+      z-index: 1;
+      margin: 10px auto 0;
+      max-width: min(1080px, 100%);
+    }
+    .hero-car picture, .hero-car img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .hero-car img {
+      -webkit-mask-image: radial-gradient(ellipse 78% 78% at 50% 58%, #000 58%, transparent 86%);
+      mask-image: radial-gradient(ellipse 78% 78% at 50% 58%, #000 58%, transparent 86%);
+    }
+
+    .check-band {
+      height: 16px;
+      margin: 8px 0 0;
+      background:
+        repeating-linear-gradient(90deg, #111 0 14px, #eee 14px 28px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+
+    section { padding: 16px 0 64px; }
+    .section-kicker {
+      font-family: var(--font-dash);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-size: 0.64rem;
+      color: var(--red-2);
+      margin: 0 0 8px;
+      font-weight: 600;
+    }
+    h2 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      letter-spacing: 0.04em;
+      margin: 0 0 10px;
+      color: #fff;
+      line-height: 1;
+    }
+    .lede { color: var(--muted); margin: 0 0 28px; max-width: 42rem; }
+
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 8px auto 28px;
+      max-width: 360px;
+      color: var(--chrome-dim);
+    }
+    .ornament:before, .ornament:after {
+      content: "";
+      height: 3px;
+      flex: 1;
+      background: repeating-linear-gradient(90deg, #111 0 8px, #eee 8px 16px);
+      opacity: 0.85;
+    }
+    .ornament svg { display: block; }
+
+    .card {
+      background: linear-gradient(180deg, rgba(28, 28, 32, 0.94), rgba(14, 14, 16, 0.94));
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 20px 20px 18px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255,255,255,0.05);
+    }
+
+    .notice {
+      margin: 0 auto 8px;
+      max-width: var(--max);
+      border-left: 4px solid var(--flame);
+      background: rgba(255, 106, 0, 0.08);
+    }
+    .notice h2 { font-size: 1.5rem; margin-bottom: 8px; }
+    .notice p { margin: 0; color: var(--muted); }
+    .notice .mono { color: var(--text); }
+
+    .facts {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .fact { padding: 16px 16px 14px; }
+    .fact dt, .addr-label {
+      margin: 0 0 8px;
+      color: var(--faint);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .fact dd { margin: 0; }
+    .fact-head, .addr-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .fact-head dt, .addr-line .addr-label { margin: 0; }
+    .mono-block { display: block; }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      word-break: break-all;
+      color: var(--text);
+    }
+    .note { margin: 8px 0 0; color: var(--muted); font-size: 0.9rem; }
+    .supply-figure {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      color: #fff;
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+    .pill {
+      display: inline-block;
+      border: 1px solid rgba(154, 212, 160, 0.4);
+      color: var(--ok);
+      border-radius: 2px;
+      padding: 2px 10px;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+      font-family: var(--font-dash);
+    }
+
+    .tokenomics { display: grid; gap: 22px; }
+    .donut-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+    .donut-wrap {
+      position: relative;
+      width: min(240px, 70vw);
+      height: min(240px, 70vw);
+      flex-shrink: 0;
+    }
+    .donut {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: conic-gradient(from -90deg, var(--red) 0 60%, var(--chrome) 60% 100%);
+      mask: radial-gradient(circle, transparent 56%, #000 57%);
+      -webkit-mask: radial-gradient(circle, transparent 56%, #000 57%);
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.06);
+    }
+    .donut-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+    .donut-label strong {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      letter-spacing: 0.06em;
+      color: #fff;
+      font-weight: 400;
+      line-height: 1;
+    }
+    .donut-label span { color: var(--muted); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .legend { width: 100%; display: grid; gap: 12px; }
+    .legend-item {
+      display: grid;
+      grid-template-columns: 14px 1fr;
+      gap: 10px 12px;
+      align-items: start;
+    }
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 2px;
+      margin-top: 4px;
+    }
+    .swatch-amm { background: var(--red); }
+    .swatch-escrow { background: var(--chrome); }
+    .legend h3 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      font-family: var(--font-body);
+      letter-spacing: 0;
+    }
+    .legend p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+    .countdown { text-align: center; margin: 8px 0 22px; }
+    .countdown .label {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+    .ticks {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tick {
+      min-width: 76px;
+      background: linear-gradient(180deg, #16161a, #0a0a0c);
+      border: 1px solid var(--chrome-dim);
+      border-radius: 6px;
+      padding: 12px 8px 8px;
+      box-shadow: inset 0 0 12px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,0,0,0.4);
+    }
+    .tick b {
+      display: block;
+      font-family: var(--font-dash);
+      font-size: 1.45rem;
+      color: var(--flame-2);
+      letter-spacing: 0.06em;
+      font-weight: 700;
+    }
+    .tick span {
+      font-size: 0.64rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--faint);
+      font-weight: 600;
+    }
+
+    .timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0;
+    }
+    .timeline li {
+      display: grid;
+      grid-template-columns: 16px 1fr;
+      gap: 14px;
+      padding: 0 0 18px;
+      position: relative;
+    }
+    .timeline li:last-child { padding-bottom: 0; }
+    .timeline li:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 22px;
+      bottom: 0;
+      width: 2px;
+      background: rgba(208, 18, 45, 0.45);
+    }
+    .dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+      border: 2px solid var(--red);
+      background: var(--bg);
+      margin-top: 4px;
+      position: relative;
+      z-index: 1;
+      transform: rotate(45deg);
+    }
+    .timeline li.next .dot {
+      background: var(--flame-2);
+      border-color: var(--flame-2);
+      box-shadow: 0 0 12px rgba(255, 196, 58, 0.55);
+    }
+    .timeline li.unlocked .dot {
+      background: var(--ok);
+      border-color: var(--ok);
+    }
+    .when { color: var(--chrome-2); font-weight: 700; }
+    .amount { color: var(--text); }
+    .status { color: var(--faint); font-size: 0.85rem; }
+
+    .prose { color: var(--muted); max-width: 42rem; }
+    .prose p { margin: 0 0 14px; }
+    .prose p:last-child { margin-bottom: 0; }
+    .shop-cta { margin-top: 22px; }
+
+    section.has-photo {
+      position: relative;
+      isolation: isolate;
+    }
+    section.has-photo::before,
+    section.has-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    section.has-photo::before {
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+    section.photo-dusk::before {
+      background-image: url("img/shop-dusk.jpg");
+      background-image: image-set(url("img/shop-dusk.webp") type("image/webp"), url("img/shop-dusk.jpg") type("image/jpeg"));
+      background-position: center 45%;
+    }
+    section.photo-chargers::before {
+      background-image: url("img/shop-chargers.jpg");
+      background-image: image-set(url("img/shop-chargers.webp") type("image/webp"), url("img/shop-chargers.jpg") type("image/jpeg"));
+      background-position: center 28%;
+    }
+    section.has-photo::after {
+      background: linear-gradient(180deg, rgba(11, 11, 13, 0.82) 0%, rgba(11, 11, 13, 0.86) 45%, rgba(11, 11, 13, 0.92) 100%);
+    }
+    section.has-photo > .wrap { position: relative; z-index: 1; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin: 0;
+      align-items: start;
+    }
+    .gallery figure {
+      margin: 0;
+      background: rgba(14, 14, 16, 0.72);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+    }
+    .gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .gallery figcaption {
+      padding: 10px 12px 12px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .phases { display: grid; gap: 12px; }
+    .phase { position: relative; }
+    .phase h3 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      font-family: var(--font-display);
+      letter-spacing: 0.04em;
+      color: #fff;
+      font-weight: 400;
+    }
+    .phase p { margin: 0; color: var(--muted); }
+    .badge {
+      display: inline-block;
+      margin-bottom: 8px;
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+      font-family: var(--font-dash);
+      color: var(--flame-2);
+    }
+    .badge.done { color: var(--ok); }
+    .badge.plan { color: var(--flame); }
+
+    footer.site {
+      border-top: none;
+      padding: 0 0 56px;
+      color: var(--faint);
+      font-size: 0.88rem;
+    }
+    footer.site .check-band { margin: 0 0 28px; }
+    footer.site p { margin: 0 0 12px; max-width: 46rem; }
+    .foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin: 16px 0 0;
+    }
+    .foot-links a { color: var(--muted); text-decoration: none; }
+    .foot-links a:hover { color: #fff; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(16px);
+      background: #1a1212;
+      color: var(--flame-2);
+      border: 1px solid var(--red);
+      border-radius: 4px;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-family: var(--font-dash);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 20;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (min-width: 520px) and (max-width: 759px) {
+      .gallery { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 759px) {
+      .brand-name { display: none; }
+      .nav { flex-wrap: wrap; gap: 8px 12px; }
+      nav.links {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+        padding-top: 6px;
+      }
+      nav.links a { font-size: 0.75rem; letter-spacing: 0.06em; }
+      a.shop-link, a.about-link { font-size: 0.72rem; padding: 6px 8px 5px; }
+      html { scroll-padding-top: 6.2rem; }
+    }
+
+    @media (min-width: 760px) {
+      .wrap { width: min(var(--max), calc(100% - 64px)); }
+      .hero { padding: 20px 0 8px; }
+      nav.links { gap: 16px; margin-left: auto; }
+      nav.links a { font-size: 0.8rem; }
+      a.shop-link, a.about-link { font-size: 0.8rem; }
+      .shop-sign { width: 250px; height: 250px; }
+      .facts { grid-template-columns: 1fr 1fr; }
+      .facts .span-2 { grid-column: 1 / -1; }
+      .donut-block { flex-direction: row; align-items: center; }
+      .legend { flex: 1; }
+      .timeline {
+        grid-template-columns: 1fr 1fr;
+        gap: 0 28px;
+      }
+      .timeline li:nth-last-child(-n+2)::before { display: none; }
+      .phases { grid-template-columns: 1fr 1fr 1fr; }
+      .gallery { grid-template-columns: 1fr 1fr 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn, .toast { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="garage" aria-hidden="true"></canvas>
+
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <img src="https://clouserbryan13-bot.github.io/Real-McCoy_logo.png" alt="">
+        <span class="brand-name">MCC</span>
+      </a>
+      <nav class="links" aria-label="Page">
+        <a href="#facts">Token</a>
+        <a href="#supply">Supply</a>
+        <a href="#about">About</a>
+        <a href="#next">Next</a>
+      </nav>
+      <a class="shop-link" href="https://www.realmccoybodyworx.com/" rel="noopener">The Shop</a>
+      <a class="about-link" href="https://www.realmccoybodyworx.com/about-us" rel="noopener">About Us</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="shop-sign">
+        <span class="bolt" aria-hidden="true"></span>
+        <span class="bolt" aria-hidden="true"></span>
+        <span class="bolt" aria-hidden="true"></span>
+        <span class="bolt" aria-hidden="true"></span>
+        <img src="https://clouserbryan13-bot.github.io/Real-McCoy_logo.png" width="1500" height="1500" alt="Real McCoy Body Worx seal: a crown over the words The Original Real McCoy Body Worx, Auto Body Shop, established 1982.">
+      </div>
+      <p class="eyebrow">On the XRP Ledger</p>
+      <h1>McCoyCoin</h1>
+      <div class="ticker">MCC</div>
+      <p class="tagline">The fixed-supply token of Real McCoy Body Worx, an auto body shop in Imperial, Missouri, founded by Bryan Clouser. Built for a shop that lives on paint, chrome, and cars that get a second life on the road.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://xmagnetic.org/tokens/McCoyCoin+r9oppdM73kxXUMZjAtnryVp3Mz6r82y7dF" rel="noopener">Trade on XRPL</a>
+        <a class="btn" href="https://xrpscan.com/account/r9oppdM73kxXUMZjAtnryVp3Mz6r82y7dF" rel="noopener">View on Explorer</a>
+        <a class="btn" href="https://xrpl.services/?currency=4D63436F79436F696E0000000000000000000000&amp;issuer=r9oppdM73kxXUMZjAtnryVp3Mz6r82y7dF&amp;limit=1000000000" rel="noopener">Add trust line</a>
+        <a class="btn btn-shop" href="https://www.realmccoybodyworx.com/" rel="noopener">Company website</a>
+        <a class="btn" href="https://www.realmccoybodyworx.com/about-us" rel="noopener">About Us</a>
+      </div>
+      <div class="hero-car">
+        <picture>
+          <source type="image/webp" srcset="img/hero-rx7.webp">
+          <img src="img/hero-rx7.jpg" width="1280" height="720" alt="Orange and black Mazda RX-7 widebody coupe on a dark shop floor, with no license plate.">
+        </picture>
+      </div>
+    </section>
+
+    <div class="check-band" aria-hidden="true"></div>
+
+    <section id="retired">
+      <div class="wrap">
+        <div class="card notice">
+          <p class="section-kicker">Reissue</p>
+          <h2>Previous McCoyCoin retired</h2>
+          <p>An earlier McCoyCoin, issued by <span class="mono">rwXipFFZXSbDzwbQDicTfQBRpYxALqZkw3</span>, has been retired and replaced by this token. Use only the issuer and currency details on this page when adding a trust line or trading.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="facts" class="has-photo photo-dusk">
+      <div class="wrap">
+        <p class="section-kicker">The token</p>
+        <h2>Token facts</h2>
+        <p class="lede">These details are on the ledger and do not change with the market. The issuer can no longer sign transactions, so no more McCoyCoin can be minted.</p>
+        <div class="facts">
+          <div class="card fact span-2">
+            <div class="fact-head">
+              <dt>Issuer account</dt>
+              <button class="btn btn-copy" type="button" data-copy="r9oppdM73kxXUMZjAtnryVp3Mz6r82y7dF">Copy</button>
+            </div>
+            <dd class="mono mono-block" id="issuer">r9oppdM73kxXUMZjAtnryVp3Mz6r82y7dF</dd>
+            <p class="note"><span class="pill">Black-holed</span> RegularKey set to <span class="mono">rrrrrrrrrrrrrrrrrrrrBZbvji</span>, master key disabled, on 5 December 2026 (UTC). Supply is permanently fixed. <a href="https://xrpscan.com/account/r9oppdM73kxXUMZjAtnryVp3Mz6r82y7dF" rel="noopener">View the issuer on XRPSCAN</a>.</p>
+          </div>
+          <div class="card fact">
+            <div class="fact-head">
+              <dt>Currency code</dt>
+              <button class="btn btn-copy" type="button" data-copy="4D63436F79436F696E0000000000000000000000">Copy</button>
+            </div>
+            <dd>McCoyCoin (MCC)</dd>
+            <p class="note">Hex</p>
+            <span class="mono mono-block" id="hex">4D63436F79436F696E0000000000000000000000</span>
+          </div>
+          <div class="card fact">
+            <dt>Total supply</dt>
+            <dd class="supply-figure">1,000,000,000 MCC</dd>
+            <p class="note">Minted once, on 5 December 2026 (UTC), when the token was reissued. No further issuance is possible.</p>
+          </div>
+          <div class="card fact">
+            <dt>Domain</dt>
+            <dd><a href="https://clouserbryan13-bot.github.io">clouserbryan13-bot.github.io</a></dd>
+            <p class="note">Set on the issuer account.</p>
+          </div>
+          <div class="card fact">
+            <dt>xrp-ledger.toml</dt>
+            <dd><a href="https://clouserbryan13-bot.github.io/.well-known/xrp-ledger.toml">/.well-known/xrp-ledger.toml</a></dd>
+            <p class="note">Links the issuer and currency to this domain, and marks the earlier McCoyCoin as retired.</p>
+          </div>
+          <div class="card fact span-2">
+            <dt>Add a trust line</dt>
+            <dd>
+              <p class="note" style="margin-top:0;">To hold McCoyCoin, your XRPL account needs a trust line to the issuer. The button above opens XRPL Services so you can review the TrustSet and sign it yourself in your wallet. If the link does not open as expected, copy the issuer and currency hex and add the token manually. Never share a seed or secret key.</p>
+              <p class="note"><a href="https://xrpl.services/?currency=4D63436F79436F696E0000000000000000000000&amp;issuer=r9oppdM73kxXUMZjAtnryVp3Mz6r82y7dF&amp;limit=1000000000" rel="noopener">Open the trust line link</a></p>
+            </dd>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="supply">
+      <div class="wrap">
+        <p class="section-kicker">Allocation</p>
+        <h2>Supply and tokenomics</h2>
+        <p class="lede">Of the 1 billion McCoyCoin, 600 million were placed in an XRP/MCC AMM at launch, and 400 million were locked in time escrow.</p>
+
+        <div class="card tokenomics">
+          <div class="donut-block">
+            <div class="donut-wrap" aria-hidden="true">
+              <div class="donut"></div>
+              <div class="donut-label">
+                <strong>1B</strong>
+                <span>total supply</span>
+              </div>
+            </div>
+            <div class="legend">
+              <div class="legend-item">
+                <span class="swatch swatch-amm"></span>
+                <div>
+                  <h3>600,000,000 MCC — 60%</h3>
+                  <p>Launched into the XRP/MCC automated market maker on 6 December 2026 (UTC), paired with 300 XRP, with a 1% trading fee. Pool balances change as people trade.</p>
+                  <div class="addr-line" style="margin-top:12px;">
+                    <span class="addr-label">Pool account</span>
+                    <button class="btn btn-copy" type="button" data-copy="r3Cf7QsA8MV5BN7emUJ725XhSnPxp2UAZs">Copy</button>
+                  </div>
+                  <span class="mono mono-block">r3Cf7QsA8MV5BN7emUJ725XhSnPxp2UAZs</span>
+                  <p class="note"><a href="https://xrpscan.com/account/r3Cf7QsA8MV5BN7emUJ725XhSnPxp2UAZs" rel="noopener">View the pool on XRPSCAN</a></p>
+                </div>
+              </div>
+              <div class="legend-item">
+                <span class="swatch swatch-escrow"></span>
+                <div>
+                  <h3>400,000,000 MCC — 40%</h3>
+                  <p>Locked in eight time escrows of 50 million MCC each, held for the founder account. Each escrow can be finished at 12:00 UTC on the dates below.</p>
+                  <div class="addr-line" style="margin-top:12px;">
+                    <span class="addr-label">Founder account</span>
+                    <button class="btn btn-copy" type="button" data-copy="rnLirUHNFJzpBJufYPjLZSnKBo6rgr5Pn7">Copy</button>
+                  </div>
+                  <span class="mono mono-block">rnLirUHNFJzpBJufYPjLZSnKBo6rgr5Pn7</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ornament" aria-hidden="true">
+          <svg width="48" height="20" viewBox="0 0 48 20" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#ff6a00" d="M2 16 C8 14,12 6,16 2 C17 7,20 10,26 11 C20 13,18 17,19 19 C14 16,9 17,2 16Z"/>
+            <path fill="#ffc43a" d="M10 15 C14 13,16 8,18 6 C19 10,22 12,26 12 C22 14,20 16,21 18 C16 16,13 16,10 15Z"/>
+          </svg>
+        </div>
+
+        <p class="section-kicker">Escrow</p>
+        <h2>Unlock schedule</h2>
+        <div class="countdown" id="countdown">
+          <div class="label">Time until the next unlock — 5 March 2027, 12:00 UTC</div>
+          <div class="ticks" aria-live="polite">
+            <div class="tick"><b id="d">—</b><span>Days</span></div>
+            <div class="tick"><b id="h">—</b><span>Hours</span></div>
+            <div class="tick"><b id="m">—</b><span>Minutes</span></div>
+            <div class="tick"><b id="s">—</b><span>Seconds</span></div>
+          </div>
+        </div>
+        <ol class="timeline" id="timeline">
+          <li data-unlock="2027-03-05T12:00:00Z"><div class="dot"></div><div><div class="when">5 March 2027, 12:00 UTC</div><div class="amount">50,000,000 MCC</div><div class="status">Locked</div></div></li>
+          <li data-unlock="2027-06-05T12:00:00Z"><div class="dot"></div><div><div class="when">5 June 2027, 12:00 UTC</div><div class="amount">50,000,000 MCC</div><div class="status">Locked</div></div></li>
+          <li data-unlock="2027-09-05T12:00:00Z"><div class="dot"></div><div><div class="when">5 September 2027, 12:00 UTC</div><div class="amount">50,000,000 MCC</div><div class="status">Locked</div></div></li>
+          <li data-unlock="2027-12-05T12:00:00Z"><div class="dot"></div><div><div class="when">5 December 2027, 12:00 UTC</div><div class="amount">50,000,000 MCC</div><div class="status">Locked</div></div></li>
+          <li data-unlock="2028-03-05T12:00:00Z"><div class="dot"></div><div><div class="when">5 March 2028, 12:00 UTC</div><div class="amount">50,000,000 MCC</div><div class="status">Locked</div></div></li>
+          <li data-unlock="2028-06-05T12:00:00Z"><div class="dot"></div><div><div class="when">5 June 2028, 12:00 UTC</div><div class="amount">50,000,000 MCC</div><div class="status">Locked</div></div></li>
+          <li data-unlock="2028-09-05T12:00:00Z"><div class="dot"></div><div><div class="when">5 September 2028, 12:00 UTC</div><div class="amount">50,000,000 MCC</div><div class="status">Locked</div></div></li>
+          <li data-unlock="2028-12-05T12:00:00Z"><div class="dot"></div><div><div class="when">5 December 2028, 12:00 UTC</div><div class="amount">50,000,000 MCC</div><div class="status">Locked</div></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="about" class="has-photo photo-chargers">
+      <div class="wrap">
+        <p class="section-kicker">The shop</p>
+        <h2>About Real McCoy Body Worx</h2>
+        <div class="prose">
+          <p>Real McCoy Body Worx is an auto body shop in Imperial, Missouri, established in 1982. Bryan Clouser, President and Founder, built the shop around collision repair, custom work, and restorations — the kind of craft you can see in a straight panel, a candy-paint finish, and a car that leaves the bay ready for the road.</p>
+          <p>McCoyCoin (MCC) is the shop's token on the XRP Ledger. It was reissued on 5 December 2026 with a fixed supply of one billion. The issuer account has been black-holed, which means the supply cannot be increased. This page is the public home for the token's basic information. You can read more about the shop, its work, and its services on the <a href="https://www.realmccoybodyworx.com/about-us" rel="noopener">About Us</a> page at <a href="https://www.realmccoybodyworx.com/" rel="noopener">realmccoybodyworx.com</a>.</p>
+          <p>Bryan also issued <a href="https://clouserbryan13-bot.github.io/slhi/">SLHI</a>, the token of Sleepy Hollow Investments.</p>
+        </div>
+        <p class="shop-cta">
+          <a class="btn btn-shop" href="https://www.realmccoybodyworx.com/" rel="noopener">Visit the shop</a>
+          <a class="btn" href="https://www.realmccoybodyworx.com/about-us" rel="noopener">About Us</a>
+          <a class="btn" href="https://x.com/RealMcCoybodywo" rel="noopener">Follow on X</a>
+        </p>
+      </div>
+    </section>
+
+
+    <section id="shop-photos">
+      <div class="wrap">
+        <p class="section-kicker">Imperial, Missouri</p>
+        <h2>From the shop</h2>
+        <p class="lede">Real McCoy Body Worx — the building, the lot, and the work in the bays.</p>
+        <div class="gallery">
+          <figure>
+            <picture>
+              <source type="image/webp" srcset="img/shop-dusk.webp">
+              <img src="img/shop-dusk.jpg" width="640" height="360" alt="Real McCoy Body Worx at dusk, with the BODY WORX and AUTO BODY signs lit, a white Honda in the lot, and a number 13 race truck." loading="lazy">
+            </picture>
+            <figcaption>The shop at dusk.</figcaption>
+          </figure>
+          <figure>
+            <picture>
+              <source type="image/webp" srcset="img/shop-chargers.webp">
+              <img src="img/shop-chargers.jpg" width="640" height="640" alt="The shop front in daylight, with two Dodge Chargers parked out front under the BODY WORX and AUTO BODY signs." loading="lazy">
+            </picture>
+            <figcaption>Out front, by day.</figcaption>
+          </figure>
+          <figure>
+            <picture>
+              <source type="image/webp" srcset="img/shop-bentley.webp">
+              <img src="img/shop-bentley.jpg" width="640" height="640" alt="A dark Bentley parked in front of Real McCoy Body Worx." loading="lazy">
+            </picture>
+            <figcaption>A finished car in the lot.</figcaption>
+          </figure>
+          <figure>
+            <picture>
+              <source type="image/webp" srcset="img/shop-entrance.webp">
+              <img src="img/shop-entrance.jpg" width="640" height="853" alt="The shop entrance with the BODY WORX Real McCoy sign, an American flag, and the front door at 1591." loading="lazy">
+            </picture>
+            <figcaption>The front entrance.</figcaption>
+          </figure>
+          <figure>
+            <picture>
+              <source type="image/webp" srcset="img/shop-paint.webp">
+              <img src="img/shop-paint.jpg" width="640" height="853" alt="A freshly painted black car in the paint booth, still partly masked." loading="lazy">
+            </picture>
+            <figcaption>Fresh out of the paint booth.</figcaption>
+          </figure>
+          <figure>
+            <picture>
+              <source type="image/webp" srcset="img/shop-jeep.webp">
+              <img src="img/shop-jeep.jpg" width="640" height="853" alt="A technician prepping a taped-up Jeep in the shop bay, photographed from behind and to the side." loading="lazy">
+            </picture>
+            <figcaption>Prep work in the bay.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="next">
+      <div class="wrap">
+        <p class="section-kicker">Looking ahead</p>
+        <h2>What's next</h2>
+        <p class="lede">The outline below is a starting point and will be updated as plans take shape. Nothing here is a promise of price, profit, or a specific product.</p>
+        <div class="phases">
+          <article class="card phase">
+            <span class="badge done">Done</span>
+            <h3>Foundation</h3>
+            <p>The new McCoyCoin was issued, the supply was fixed by black-holing the issuer, the XRP/MCC pool opened, and 400 million MCC were locked on a two-year escrow schedule. The earlier McCoyCoin was retired.</p>
+          </article>
+          <article class="card phase">
+            <span class="badge">Current</span>
+            <h3>Community and transparency</h3>
+            <p>Keep the public record clear: this page, the xrp-ledger.toml file, the company website, and the on-ledger facts anyone can check for themselves.</p>
+          </article>
+          <article class="card phase">
+            <span class="badge plan">In planning</span>
+            <h3>Utility and partnerships</h3>
+            <!-- PLACEHOLDER: Bryan has not yet described his specific vision for McCoyCoin utility. Edit this paragraph when ready. -->
+            <p>Ideas for how McCoyCoin might be used around the shop and the car community are still being thought through. Details will be shared here when they are ready.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="check-band" aria-hidden="true"></div>
+    <div class="wrap">
+      <p>McCoyCoin (MCC) is a digital token on the XRP Ledger. It has no guarantee of value, and nothing on this page is investment advice. Always verify issuer addresses on the ledger before adding a trust line. Never enter a seed, secret, or private key on a website.</p>
+      <div class="foot-links">
+        <a href="https://www.realmccoybodyworx.com/" rel="noopener">Real McCoy Body Worx</a>
+        <a href="https://www.realmccoybodyworx.com/about-us" rel="noopener">About Us</a>
+        <a href="https://x.com/RealMcCoybodywo" rel="noopener">Shop on X</a>
+        <a href="https://xrpscan.com/account/r9oppdM73kxXUMZjAtnryVp3Mz6r82y7dF" rel="noopener">Issuer on XRPSCAN</a>
+        <a href="https://xrpscan.com/account/r3Cf7QsA8MV5BN7emUJ725XhSnPxp2UAZs" rel="noopener">AMM pool on XRPSCAN</a>
+        <a href="https://clouserbryan13-bot.github.io/.well-known/xrp-ledger.toml">xrp-ledger.toml</a>
+        <a href="https://clouserbryan13-bot.github.io/slhi/">SLHI</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var toastEl = document.getElementById("toast");
+      var toastTimer;
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 1800);
+      }
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { toast("Copied"); }).catch(fallback);
+        } else { fallback(); }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); toast("Copied"); } catch (e) { toast("Copy failed"); }
+          document.body.removeChild(ta);
+        }
+      }
+      document.querySelectorAll("[data-copy]").forEach(function (btn) {
+        btn.addEventListener("click", function () { copyText(btn.getAttribute("data-copy")); });
+      });
+
+      var unlocks = Array.prototype.slice.call(document.querySelectorAll("#timeline li"));
+      var dEl = document.getElementById("d");
+      var hEl = document.getElementById("h");
+      var mEl = document.getElementById("m");
+      var sEl = document.getElementById("s");
+      var label = document.querySelector("#countdown .label");
+      function pad(n) { return n < 10 ? "0" + n : String(n); }
+      function tick() {
+        var now = Date.now();
+        var next = null;
+        unlocks.forEach(function (li) {
+          var t = Date.parse(li.getAttribute("data-unlock"));
+          var status = li.querySelector(".status");
+          li.classList.remove("next", "unlocked");
+          if (now >= t) {
+            li.classList.add("unlocked");
+            status.textContent = "Unlock window open";
+          } else if (!next) {
+            next = { li: li, t: t };
+          } else {
+            status.textContent = "Locked";
+          }
+        });
+        if (next) {
+          next.li.classList.add("next");
+          next.li.querySelector(".status").textContent = "Next unlock";
+          var when = next.li.querySelector(".when").textContent;
+          label.textContent = "Time until the next unlock — " + when;
+          var diff = Math.max(0, next.t - now);
+          var sec = Math.floor(diff / 1000);
+          dEl.textContent = String(Math.floor(sec / 86400));
+          hEl.textContent = pad(Math.floor(sec % 86400 / 3600));
+          mEl.textContent = pad(Math.floor(sec % 3600 / 60));
+          sEl.textContent = pad(sec % 60);
+        } else {
+          label.textContent = "All listed unlock dates have been reached.";
+          dEl.textContent = hEl.textContent = mEl.textContent = sEl.textContent = "0";
+        }
+      }
+      tick();
+      setInterval(tick, 1000);
+
+      var canvas = document.getElementById("garage");
+      var ctx = canvas.getContext("2d");
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var motes = [];
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        seed();
+      }
+      function seed() {
+        var w = canvas.width, h = canvas.height, i;
+        motes = [];
+        if (!reduce) {
+          var n = Math.min(70, Math.floor((w * h) / 22000));
+          for (i = 0; i < n; i++) {
+            motes.push({
+              x: Math.random() * w,
+              y: Math.random() * h,
+              r: Math.random() * 1.3 + 0.3,
+              vx: (Math.random() - 0.5) * 0.12,
+              vy: -0.05 - Math.random() * 0.12,
+              a: Math.random(),
+              s: 0.004 + Math.random() * 0.01
+            });
+          }
+        }
+      }
+      function draw() {
+        var w = canvas.width, h = canvas.height, i, p;
+        ctx.clearRect(0, 0, w, h);
+        var g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, "#070708");
+        g.addColorStop(0.45, "#101014");
+        g.addColorStop(0.78, "#1a1210");
+        g.addColorStop(1, "#0c0c0e");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+
+        var lights = [
+          { x: w * 0.18, y: h * 0.0, r: Math.max(w, h) * 0.28 },
+          { x: w * 0.52, y: h * 0.0, r: Math.max(w, h) * 0.32 },
+          { x: w * 0.86, y: h * 0.0, r: Math.max(w, h) * 0.26 }
+        ];
+        for (i = 0; i < lights.length; i++) {
+          p = lights[i];
+          var lg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y + h * 0.08, p.r);
+          lg.addColorStop(0, "rgba(255, 196, 120, 0.16)");
+          lg.addColorStop(0.45, "rgba(208, 18, 45, 0.04)");
+          lg.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = lg;
+          ctx.fillRect(0, 0, w, h);
+        }
+
+        ctx.save();
+        ctx.globalAlpha = 0.05;
+        ctx.fillStyle = "#fff";
+        for (i = 0; i < 80; i++) {
+          ctx.fillRect((i * 47 + 13) % w, (i * 89) % h, 2, 1);
+        }
+        ctx.restore();
+
+        for (i = 0; i < motes.length; i++) {
+          p = motes[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.a += p.s;
+          if (p.a > 1 || p.a < 0.05) p.s *= -1;
+          if (p.y < 0) p.y = h;
+          if (p.x < 0) p.x = w;
+          if (p.x > w) p.x = 0;
+          ctx.beginPath();
+          ctx.fillStyle = "rgba(255, 220, 170," + (0.08 + p.a * 0.35) + ")";
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        if (!reduce) requestAnimationFrame(draw);
+      }
+      resize();
+      draw();
+      window.addEventListener("resize", function () {
+        resize();
+        if (reduce) draw();
+      });
+    })();
+  </script>
+</body>
+</html>
