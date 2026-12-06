@@ -571,6 +571,61 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+
+    .featured-uses {
+      display: grid;
+      gap: 14px;
+      margin: 0 0 28px;
+    }
+    .use-feature {
+      padding: 26px 22px 22px;
+      background:
+        linear-gradient(180deg, rgba(201, 164, 106, 0.08), transparent 46%),
+        rgba(10, 13, 22, 0.88);
+      border-color: rgba(201, 164, 106, 0.38);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(254, 231, 187, 0.12);
+    }
+    .use-feature h3,
+    .use-card h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      letter-spacing: 0.04em;
+      color: var(--gold-bright);
+    }
+    .use-feature h3 {
+      font-size: 1.28rem;
+      margin-bottom: 10px;
+    }
+    .use-card h3 { font-size: 1.05rem; }
+    .use-feature p,
+    .use-card p { margin: 0; color: var(--muted); }
+    .use-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 2px 0 14px;
+      color: var(--gold);
+      font-family: var(--font-display);
+      letter-spacing: 0;
+      font-size: 0.7rem;
+    }
+    .use-mark:after {
+      content: "";
+      height: 1px;
+      width: 2.75rem;
+      background: linear-gradient(90deg, var(--gold-dim), transparent);
+    }
+    .use-grid {
+      display: grid;
+      gap: 12px;
+    }
+    .use-note {
+      margin: 18px 0 0;
+      color: var(--faint);
+      font-size: 0.9rem;
+      max-width: 40rem;
+    }
+
     @media (min-width: 760px) {
       .wrap { width: min(var(--max), calc(100% - 64px)); }
       .hero { padding: 40px 0 88px; }
@@ -586,6 +641,24 @@
         gap: 0 28px;
       }
       .phases { grid-template-columns: 1fr 1fr 1fr; }
+      .featured-uses { grid-template-columns: 1fr 1fr; align-items: stretch; }
+      .use-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (min-width: 980px) {
+      .use-grid { grid-template-columns: 1fr 1fr 1fr; }
+    }
+
+    @media (max-width: 759px) {
+      nav.links {
+        gap: 8px 12px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+      nav.links a {
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -610,6 +683,7 @@
         <a href="#facts">Token</a>
         <a href="#supply">Supply</a>
         <a href="#about">About</a>
+        <a href="#events">Events</a>
         <a href="#next">Next</a>
       </nav>
     </div>
@@ -758,6 +832,54 @@
           <p>Sleepy Hollow Investments is a new company founded by Bryan Clouser. Bryan is also President and Founder of Real McCoy Body Worx, an auto body shop in Imperial, Missouri.</p>
           <p>SLHI is the company's token on the XRP Ledger. It was issued in December 2026 with a fixed supply of one billion. The issuer account has been black-holed, which means the supply cannot be increased. This page is a temporary public home for the token's basic information while a longer-term site is considered.</p>
         </div>
+      </div>
+    </section>
+
+
+    <section id="events">
+      <div class="wrap">
+        <p class="section-kicker">Planned uses</p>
+        <h2>Events and gathering places</h2>
+        <p class="lede">Sleepy Hollow Investments is planned to be used for gatherings of many kinds, and for two places still taking shape: the Sleepy Hollow House, and a speakeasy with the atmosphere of the old Prohibition days. These are plans. Nothing below is open yet, and nothing here is a promise of price or profit.</p>
+
+        <div class="featured-uses">
+          <article class="card use-feature">
+            <span class="badge plan">In planning</span>
+            <span class="use-mark" aria-hidden="true">✦</span>
+            <h3>The Sleepy Hollow House</h3>
+            <p>The event center is planned to be called the Sleepy Hollow House. It is meant for smaller events and birthday parties, with each gathering of about thirty people, or a little more depending. A house for nights that stay close and unhurried. It is not open yet.</p>
+          </article>
+          <article class="card use-feature">
+            <span class="badge plan">In planning</span>
+            <span class="use-mark" aria-hidden="true">✦</span>
+            <h3>A Prohibition-era speakeasy</h3>
+            <p>There is also a plan to make a speakeasy with the feel and environment of the old Prohibition days, a room that recalls those quieter, lamplit nights. Like the House, this is still in planning. It is not open yet.</p>
+          </article>
+        </div>
+
+        <div class="use-grid">
+          <article class="card use-card">
+            <h3>Holiday events</h3>
+            <p>Holiday events are part of the plan, from familiar seasonal gatherings to nights with a little more story in them.</p>
+          </article>
+          <article class="card use-card">
+            <h3>Weddings, including gothic weddings</h3>
+            <p>Weddings are planned as well, including gothic weddings, for ceremonies that want a darker, more storied mood.</p>
+          </article>
+          <article class="card use-card">
+            <h3>Chamber meetings</h3>
+            <p>Chamber meetings are planned too: a place for local business and community to sit down and meet.</p>
+          </article>
+          <article class="card use-card">
+            <h3>Garage sales and flea markets</h3>
+            <p>Garage sales and flea markets are also in the plans, everyday gatherings with a bit of treasure-hunting in the mix.</p>
+          </article>
+          <article class="card use-card">
+            <h3>Property management</h3>
+            <p>Property management is another planned use for Sleepy Hollow Investments.</p>
+          </article>
+        </div>
+        <p class="use-note">Details will be shared here as these plans take shape.</p>
       </div>
     </section>
 
