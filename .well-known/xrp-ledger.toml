@@ -79,9 +79,14 @@ desc = "McCoyCoin from Real McCoy Body Worx, Imperial, MO. Reissued December 5, 
 icon = "https://clouserbryan13-bot.github.io/Real-McCoy_logo.png"
 
 [[TOKENS.URLS]]
-url = "https://realmccoybodyworx.link"
+url = "https://clouserbryan13-bot.github.io/mccoycoin/"
 type = "website"
-title = "Official Website"
+title = "McCoyCoin Website"
+
+[[TOKENS.URLS]]
+url = "https://www.realmccoybodyworx.com/"
+type = "website"
+title = "Real McCoy Body Worx"
 
 [[TOKENS.URLS]]
 url = "https://x.com/RealMcCoybodywo"
@@ -100,3 +105,12 @@ currency = "534C484900000000000000000000000000000000"
 name = "SLHI"
 desc = "SLHI, the token of Sleepy Hollow Investments. Fixed supply of 1,000,000,000."
 icon = "https://clouserbryan13-bot.github.io/IMG_0104.jpeg"
+
+[[TOKENS.URLS]]
+url = "https://clouserbryan13-bot.github.io/slhi/"
+type = "website"
+title = "SLHI Website"
+
+[[TOKENS.URLS]]
+url = "https://x.com/RealMcCoybodywo"
+type = "social"
